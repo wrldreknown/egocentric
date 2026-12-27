@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egocentric: Blue Lock player evaluation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Noto+Sans+JP:wght@900&family=Saira:ital,wght@0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body><main class="sheet">
+<header>
+<div class="ghost" aria-hidden="true">EGOCENTRIC</div>
+<div class="titleplate"><p class="jp">スキルパラメーター一覧</p><h1>Skill parameter summary</h1><input id="evaluation" value="3rd Evaluation (vs. Ubers)" aria-label="Evaluation title"></div>
+<div class="toolbar"><button class="btn" id="export">Export JSON</button><button class="btn" id="import">Import JSON</button><button class="btn" id="print">Print / PDF</button><button class="btn danger" id="reset">Reset</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</header>
+<div class="layout">
+<aside class="left">
+<section class="identity">
+
+<div class="avatar" id="avatarFrame"><span id="avatarInitials">BL</span><img id="avatarImage" alt="Uploaded player portrait" hidden></div><label class="avatar-upload">UPLOAD PLAYER IMAGE<input id="avatarFile" type="file" accept="image/*"></label>
+<div class="fieldlabel">Player name</div><input id="name" class="playername" value="YOUR NAME">
+<div class="meta"><div><div class="fieldlabel">Position</div><input id="position" value="Forward"></div><div><div class="fieldlabel">Squad no.</div><input id="number" value="09"></div>
+<div><div class="fieldlabel">Club / team</div><input id="team" value="Bastard München"></div><div><div class="fieldlabel">Archetype</div><input id="archetype" value="Striker"></div></div>
+<div class="fieldlabel">Player tag / nickname</div><input id="nickname" value="THE EGOIST"><div class="fieldlabel">Level (1–20)</div><input id="level" type="number" min="1" max="20" value="1">
+</section>
+<section class="rating-card"><div class="rating-title">TOTAL</div><div class="total-points"><strong id="totalPoints">0</strong> / <span id="maxPoints">180</span> POINTS</div><div class="grade" id="grade">G</div><div class="grade-caption" id="gradeCaption">OVERALL RANK</div><div class="progress"><div id="overallBar"></div></div><div style="font-size:10px;font-weight:900" id="overallPercent">0 / 100</div><div style="font-size:9px;color:#68747b;margin-top:7px">Calculated from D&amp;D attributes (6 × 30 max)</div></section>
+<section class="rank-legend"><h3>Ranking Numerical Breakdown</h3><p class="rank-note">Each ability score is 0–30; modifier = floor((score − 10) ÷ 2).</p><div id="rankLegend"></div></section>
+</aside>
+<section class="right">
+<div class="chart-head"><div><h2 data-jp="アビリティ">Ability</h2><p>Six-axis profile generated directly from your D&amp;D ability scores</p></div><div class="eval-label">MAX ABILITY SCORE: 30</div></div>
+<div class="chart-wrap"><svg id="radar" viewBox="0 0 700 700" role="img" aria-label="Six-axis player ability radar chart"></svg></div>
+<div class="chart-help">Each axis displays its D&amp;D ability score out of 30. The modifier is calculated automatically; skill scores do not change these parameters.</div>
+<div class="bottom">
+<section class="box"><h3 data-jp="パラメーター">Scores</h3><div class="attribute-grid" id="attributes"></div><div class="stamina-card"><div><b>STAMINA</b><small>ceil(Level ÷ 2) + Constitution modifier</small></div><strong id="staminaValue">+0</strong></div></section>
+<section class="box"><h3 data-jp="エゴ">Ego profile</h3><textarea class="notes" id="notes" placeholder="Weapons, special abilities, playstyle, strengths, weaknesses..."></textarea></section>
+</div>
+</section></div>
+<section class="skillsbox"><div class="skills-head"><h2 data-jp="スキル">Skills</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="skill-search" id="skillSearch" type="search" placeholder="Search skill or scaling stat..."><div class="filters" id="filters"></div><button class="btn primary" id="addSkill">+ Add Skill</button></div></div><div class="skill-grid" id="skillGrid"></div></section>
+<footer class="footer"><span>BLUE LOCK // EGOIST DEVELOPMENT PROGRAM</span><span>PLAYER EVALUATION SYSTEM — CUSTOMIZABLE</span></footer>
+</main>
+<div class="modalback" id="modalback"><div class="modal"><h3 id="modalTitle">Edit Skill</h3>
+<label>Skill name</label><input id="mName">
+<label>Attribute scaling</label><input id="mScale" placeholder="DEX & STR">
+<label>Description</label><input id="mDesc">
+<label>Skill group</label><select id="mCategory"></select>
+
+<div class="modalactions"><button class="btn" id="cancel">Cancel</button><button class="btn primary" id="save">Save skill</button></div></div></div>
+<script src="js/app.js"></script>
+</body>
+</html>
